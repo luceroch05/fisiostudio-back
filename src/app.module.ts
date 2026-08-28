@@ -7,6 +7,7 @@ import { Staff } from './entities/staff.entity';
 import { StaffCurso } from './entities/staff-curso.entity';
 import { Popup } from './entities/popup.entity';
 import { Alianza } from './entities/alianza.entity';
+import { Servicio } from './entities/servicio.entity';
 import { Auditoria } from './entities/auditoria.entity';
 
 import { AuditoriaModule } from './modules/auditoria/auditoria.module';
@@ -16,6 +17,7 @@ import { StaffModule } from './modules/staff/staff.module';
 import { StaffCursosModule } from './modules/staff-cursos/staff-cursos.module';
 import { PopupsModule } from './modules/popups/popups.module';
 import { AlianzasModule } from './modules/alianzas/alianzas.module';
+import { ServiciosModule } from './modules/servicios/servicios.module';
 import { PublicModule } from './modules/public/public.module';
 
 @Module({
@@ -31,7 +33,7 @@ import { PublicModule } from './modules/public/public.module';
         username: config.get('DB_USER', 'root'),
         password: config.get('DB_PASS', 'admin'),
         database: config.get('DB_NAME', 'fisiostudio'),
-        entities: [Usuario, Staff, StaffCurso, Popup, Alianza, Auditoria],
+        entities: [Usuario, Staff, StaffCurso, Popup, Alianza, Servicio, Auditoria],
         synchronize: false,
         timezone: 'local',
       }),
@@ -45,6 +47,7 @@ import { PublicModule } from './modules/public/public.module';
     StaffCursosModule,
     PopupsModule,
     AlianzasModule,
+    ServiciosModule,
     PublicModule,
   ],
 })

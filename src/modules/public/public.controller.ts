@@ -3,6 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { StaffService } from '../staff/staff.service';
 import { PopupsService } from '../popups/popups.service';
 import { AlianzasService } from '../alianzas/alianzas.service';
+import { ServiciosService } from '../servicios/servicios.service';
 import { ConfigService } from '@nestjs/config';
 
 @ApiTags('Público (sin autenticación)')
@@ -12,6 +13,7 @@ export class PublicController {
     private readonly staffService: StaffService,
     private readonly popupsService: PopupsService,
     private readonly alianzasService: AlianzasService,
+    private readonly serviciosService: ServiciosService,
     private readonly config: ConfigService,
   ) {}
 
@@ -36,5 +38,10 @@ export class PublicController {
   @Get('alianzas')
   getAlianzas() {
     return this.alianzasService.findActivas();
+  }
+
+  @Get('servicios')
+  getServicios() {
+    return this.serviciosService.findActivos();
   }
 }
